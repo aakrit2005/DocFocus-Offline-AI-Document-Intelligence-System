@@ -1,21 +1,10 @@
-# Routes
+# DocFocus routes
 
-TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
-defines a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or
-`app/layout.tsx` — those are Next.js / Remix conventions. The only root layout
-is `src/routes/__root.tsx`.
+| Path | File | Purpose |
+| --- | --- | --- |
+| `/` | [index.tsx](index.tsx) | Attach a PDF, ask questions, and review answers with page references. |
+| `/documents` | [documents.tsx](documents.tsx) | Upload PDFs, inspect indexed documents, and check the watch folder. |
 
-## Conventions
+[`__root.tsx`](__root.tsx) provides the shared layout, query client, and error screen. TanStack Router generates [the route tree](../routeTree.gen.ts) from the files in this directory.
 
-| File | URL |
-| --- | --- |
-| `index.tsx` | `/` |
-| `about.tsx` | `/about` |
-| `users/index.tsx` | `/users` |
-| `users/$id.tsx` | `/users/:id` (dynamic — bare `$`, no curly braces) |
-| `posts/{-$category}.tsx` | `/posts/:category?` (optional segment) |
-| `files/$.tsx` | `/files/*` (splat — read via `_splat` param, never `*`) |
-| `_layout.tsx` | layout route (renders children via `<Outlet />`) |
-| `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
-
-`routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+On desktop, [FastAPI](../../backend/serve_frontend.py) serves the same HTML for both routes so that reloading `/documents` opens the document list directly.
