@@ -4,6 +4,16 @@ DocFocus is a local-first document question-answering application for working wi
 
 The application is designed to retrieve relevant passages from an indexed document collection, generate answers using those passages, and expose the supporting document names, page numbers and snippets for human review. It is a retrieval-augmented generation (RAG) system, not a knowledge-graph engine or a guarantee of factual accuracy.
 
+## Windows installer
+
+The Windows x64 setup executable, `DocFocus_setup.exe`, is intended to be distributed through [GitHub Releases](https://github.com/aakrit2005/DocFocus-Offline-AI-Document-Intelligence-System/releases). A release has not yet been published.
+
+**Internet access is required during initial installation.** Setup downloads required runtimes, OCR language data, Ollama and the local AI models. Once installation and model provisioning are complete, core PDF extraction, OCR, document indexing, retrieval and answer generation are designed to run locally without a hosted AI API.
+
+The installer has been reported working by the project owner. Independent clean-machine and disconnected-network testing remains outstanding. See the privacy and limitations section for strict offline deployment caveats.
+
+For developers who prefer a manual installation, follow the source setup instructions below.
+
 ## Features
 
 - **PDF ingestion:** Upload PDFs or drop them into a monitored inbox for automatic indexing.
