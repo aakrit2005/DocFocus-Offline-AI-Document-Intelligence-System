@@ -1,29 +1,23 @@
-# Welcome to your Lovable project
+# DocFocus
 
-This project was built with [Lovable](https://lovable.dev).
+DocFocus is a Windows desktop app that answers questions about your PDFs using a local AI model. Each supporting passage includes the file name and page number so you can check the answer against the original document.
 
-## Build with Lovable
+## Install on Windows
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+[Download DocFocus_setup.exe](https://github.com/aakrit2005/DocFocus-Offline-AI-Document-Intelligence-System/releases/download/v0.1.0/DocFocus_setup.exe) · [View the v0.1.0 pre-release](https://github.com/aakrit2005/DocFocus-Offline-AI-Document-Intelligence-System/releases/tag/v0.1.0)
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+**Initial installation requires internet access.** Run the installer while connected so it can download the dependencies and AI models. After setup, PDF processing, search, and answer generation are designed to work offline.
 
-## Development
+## Ask your first question
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+1. Open DocFocus and import a PDF, or save it to the watch folder shown under **Documents**.
+2. Once indexing finishes, ask a question in plain language. For example, if you imported a lease, ask *“How much notice do I need to give before moving out?”*
+3. Review the passages beside the answer and check the cited pages. OCR can misread scans, and the model can make mistakes.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## How it works
 
-## Built with
+- **PDF extraction** — [The ingestion pipeline](backend/ingestion.py) reads embedded text and uses Tesseract OCR for pages with little or no text.
+- **Hybrid search** — [The search engine](backend/search.py) combines BM25 keyword matches with FAISS results for passages that express similar ideas in different words.
+- **Local answers** — [The language model](backend/llm.py) runs through Ollama and uses the retrieved passages to answer your question.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+The [React interface](src/) runs inside [Electron](electron/). A [Python backend](backend/main.py) handles indexing, search, and chat.
