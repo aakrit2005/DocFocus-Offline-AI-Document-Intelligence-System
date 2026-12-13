@@ -1,0 +1,23 @@
+# Web framework
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+python-multipart>=0.0.9
+pydantic>=2.6.0
+httpx>=0.27.0
+requests>=2.31.0
+
+# Document Extraction & OCR
+pypdf>=4.1.0
+pdf2image>=1.17.0
+pytesseract>=0.3.10
+Pillow>=10.2.0
+
+# Hybrid Search & Embeddings
+sentence-transformers>=2.5.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+numpy<2.0.0
+
+# Voice to Voice (Speech-to-Text & Text-to-Speech)
+faster-whisper>=1.0.0
+piper-tts>=1.2.0

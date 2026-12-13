@@ -1,0 +1,22 @@
+appId: com.offline.documentintelligence
+productName: Offline Document Intelligence
+directories:
+  output: release
+files:
+  - electron/**/*
+  - package.json
+extraResources:
+  # PyInstaller output (OfflineDocumentIntelligence.exe or backend.exe + its files)
+  - from: backend/dist/OfflineDocumentIntelligence
+    to: backend
+    filter: ["**/*"]
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Offline Document Intelligence
+asar: true
